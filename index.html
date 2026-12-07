@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кирилл Абакумов — Developer Portfolio</title>
+  <meta name="description" content="Портфолио студента ГУАП: веб-разработка, интерфейсы, интерактивная графика.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Загрузочный экран ===== -->
+  <div class="preloader" id="preloader">
+    <div class="boot">
+      <div class="boot__logo"><img src="img/logo.svg" alt="" width="64" height="64"></div>
+      <pre class="boot__log" id="bootLog"></pre>
+      <div class="boot__bar"><span id="bootBar"></span></div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ===== Шапка и навигация ===== -->
+  <header class="header" id="header">
+    <a href="#home" class="logo">
+      <img src="img/logo.svg" alt="Логотип" width="34" height="34">
+      <span>KA<span class="accent">.dev</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="#home" class="nav__link active">Главная</a>
+      <a href="#about" class="nav__link">Обо мне</a>
+      <a href="#portfolio" class="nav__link">Портфолио</a>
+      <a href="#contacts" class="nav__link">Контакты</a>
+    </nav>
+    <div class="header__right">
+      <span class="status"><i></i>open to work</span>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="hero__content">
+        <a class="guap-badge reveal" href="https://guap.ru" target="_blank" rel="noopener">
+          <img src="img/guap/guap-sign.svg" alt="Логотип ГУАП" width="30" height="30">
+          <span class="mono">Проект для ГУАП · Санкт-Петербург</span>
+        </a>
+        <h1 class="hero__title reveal">
+          <span class="glitch" data-text="Кирилл">Кирилл</span><br>
+          <span class="gradient-text">Абакумов</span>
+        </h1>
+        <p class="hero__subtitle reveal">Создаю <span class="typed mono" id="typed"></span><span class="caret">|</span></p>
+        <div class="hero__actions reveal">
+          <a href="#portfolio" class="btn btn--primary magnetic"><span>Смотреть проекты</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#contacts" class="btn btn--ghost magnetic"><span>Связаться</span></a>
+        </div>
+        <div class="hero__stats reveal">
+          <div class="stat"><b class="counter" data-to="12">0</b><span>проектов</span></div>
+          <div class="stat"><b class="counter" data-to="1500">0</b><span>коммитов</span></div>
+          <div class="stat"><b class="counter" data-to="8">0</b><span>технологий</span></div>
+          <div class="stat"><b class="counter" data-to="99">0</b><span>% кофеина</span></div>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal">
+        <div class="orbit">
+          <div class="orbit__ring r1"></div>
+          <div class="orbit__ring r2"></div>
+          <div class="orbit__ring r3"></div>
+          <div class="orbit__core tilt">
+            <img src="img/photo.jpg" alt="Фото: Кирилл Абакумов" class="avatar" id="avatar"
+                 onerror="this.onerror=null;this.src='img/avatar.svg'">
+            <div class="scanline"></div>
+          </div>
+          <span class="chip c1 mono">HTML5</span>
+          <span class="chip c2 mono">CSS Grid</span>
+          <span class="chip c3 mono">JavaScript</span>
+          <span class="chip c4 mono">Python</span>
+          <span class="chip c5 mono">Figma</span>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Прокрутить вниз"><span></span></a>
+    </section>
+
+    <!-- ===== Бегущая строка ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>WEB DEVELOPMENT ✦ UI/UX ✦ CREATIVE CODING ✦ ADAPTIVE LAYOUT ✦ JAVASCRIPT ✦ SVG ANIMATION ✦ PYTHON ✦ </span>
+        <span>WEB DEVELOPMENT ✦ UI/UX ✦ CREATIVE CODING ✦ ADAPTIVE LAYOUT ✦ JAVASCRIPT ✦ SVG ANIMATION ✦ PYTHON ✦ </span>
+      </div>
+    </div>
+
+    <!-- ===== ОБО МНЕ ===== -->
+    <section class="section" id="about">
+      <div class="section__head reveal">
+        <span class="section__num mono">01</span>
+        <h2>Обо мне</h2>
+        <p class="section__lead">Не просто шаблон из конструктора — каждая строчка этого сайта написана и доработана вручную.</p>
+      </div>
+
+      <div class="about">
+        <div class="about__text reveal">
+          <p>
+            Привет! Меня зовут Кирилл, я студент Санкт-Петербургского государственного университета
+            аэрокосмического приборостроения. Меня увлекает момент, когда сухой код превращается во что-то
+            живое: анимацию, интерфейс, которым приятно пользоваться, или инструмент, который реально
+            экономит людям время.
+          </p>
+          <p>
+            Я считаю, что в эпоху нейросетей и конструкторов ценность разработчика — не в умении собрать
+            страницу из готовых блоков, а в способности понять задачу, доработать решение руками и довести
+            его до состояния, когда оно работает быстро, выглядит аккуратно и одинаково хорошо открывается
+            на телефоне, планшете и большом мониторе.
+          </p>
+          <p>
+            Сейчас прокачиваю фронтенд (HTML, CSS, JavaScript), осваиваю Python для автоматизации и анализа
+            данных и пробую себя в дизайне интерфейсов. Открыт к учебным проектам, хакатонам и небольшим
+            фриланс-задачам.
+          </p>
+          <div class="about__facts">
+            <div class="fact"><img src="img/icons/rocket.svg" alt="" width="28" height="28"><div><b>Цель</b><span>Frontend-разработчик</span></div></div>
+            <div class="fact"><img src="img/guap/guap-sign.svg" alt="ГУАП" width="28" height="28"><div><b>Учёба</b><span>ГУАП, 1 курс</span></div></div>
+            <div class="fact"><img src="img/icons/pin.svg" alt="" width="28" height="28"><div><b>Город</b><span>Санкт-Петербург</span></div></div>
+          </div>
+        </div>
+
+        <!-- Интерактивный терминал -->
+        <div class="terminal reveal" id="terminal">
+          <div class="terminal__bar">
+            <i></i><i></i><i></i>
+            <span class="mono">kirill@guap:~</span>
+          </div>
+          <div class="terminal__body mono" id="termBody">
+            <div class="t-line"><span class="t-ok">✔</span> Система готова. Введите <b>help</b>, чтобы увидеть команды.</div>
+          </div>
+          <form class="terminal__input mono" id="termForm" autocomplete="off">
+            <span class="t-prompt">❯</span>
+            <input type="text" id="termInput" aria-label="Команда терминала" placeholder="help" spellcheck="false">
+          </form>
+        </div>
+      </div>
+
+      <!-- Навыки -->
+      <div class="skills">
+        <div class="skill-card tilt reveal">
+          <img src="img/icons/code.svg" alt="" width="44" height="44">
+          <h3>Вёрстка</h3>
+          <p>Семантический HTML5, CSS Grid и Flexbox, адаптив от 320px до 4K.</p>
+          <div class="bar"><span style="--w:85%"></span></div>
+        </div>
+        <div class="skill-card tilt reveal">
+          <img src="img/icons/bolt.svg" alt="" width="44" height="44">
+          <h3>JavaScript</h3>
+          <p>DOM, события, Canvas-анимации, валидация форм, IntersectionObserver.</p>
+          <div class="bar"><span style="--w:70%"></span></div>
+        </div>
+        <div class="skill-card tilt reveal">
+          <img src="img/icons/pen.svg" alt="" width="44" height="44">
+          <h3>UI / UX</h3>
+          <p>Прототипы в Figma, типографика, цветовые системы, микроанимации.</p>
+          <div class="bar"><span style="--w:65%"></span></div>
+        </div>
+        <div class="skill-card tilt reveal">
+          <img src="img/icons/py.svg" alt="" width="44" height="44">
+          <h3>Python</h3>
+          <p>Скрипты автоматизации, парсинг, обработка данных, учебные алгоритмы.</p>
+          <div class="bar"><span style="--w:60%"></span></div>
+        </div>
+      </div>
+
+      <!-- Таймлайн -->
+      <div class="timeline">
+        <div class="tl-item reveal"><span class="tl-date mono">2022</span><div><h4>Первая строка кода</h4><p>Python в школе, первые консольные игры и калькуляторы.</p></div></div>
+        <div class="tl-item reveal"><span class="tl-date mono">2024</span><div><h4>Веб-разработка</h4><p>Первые сайты на HTML/CSS, знакомство с JavaScript и Git.</p></div></div>
+        <div class="tl-item reveal"><span class="tl-date mono">2025</span><div><h4>Поступление в ГУАП</h4><p>Информатика, алгоритмы, командные проекты и хакатоны.</p></div></div>
+        <div class="tl-item reveal"><span class="tl-date mono">2026</span><div><h4>Этот сайт</h4><p>Портфолио, свёрстанное вручную: Canvas, SVG, адаптив, без конструкторов.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ===== ПОРТФОЛИО / ГАЛЕРЕЯ ===== -->
+    <section class="section" id="portfolio">
+      <div class="section__head reveal">
+        <span class="section__num mono">02</span>
+        <h2>Портфолио</h2>
+        <p class="section__lead">Избранные работы. Нажмите на карточку, чтобы открыть в полном размере.</p>
+      </div>
+
+      <div class="filters reveal" id="filters">
+        <button class="filter active" data-filter="all">Все</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="design">Дизайн</button>
+        <button class="filter" data-filter="code">Код</button>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <figure class="g-item g-wide reveal" data-cat="web">
+          <img src="img/works/dashboard.svg" alt="Аналитическая панель" loading="lazy">
+          <figcaption><b>Nebula Dashboard</b><span>Адаптивная панель аналитики с графиками</span></figcaption>
+        </figure>
+        <figure class="g-item reveal" data-cat="design">
+          <img src="img/works/mobile.svg" alt="Мобильное приложение" loading="lazy">
+          <figcaption><b>Coffee App</b><span>UI мобильного приложения кофейни</span></figcaption>
+        </figure>
+        <figure class="g-item reveal" data-cat="code">
+          <img src="img/works/neural.svg" alt="Визуализация нейросети" loading="lazy">
+          <figcaption><b>Neural Viz</b><span>Интерактивная визуализация нейросети</span></figcaption>
+        </figure>
+        <figure class="g-item reveal" data-cat="web">
+          <img src="img/works/landing.svg" alt="Лендинг стартапа" loading="lazy">
+          <figcaption><b>Orbit Landing</b><span>Лендинг для студенческого стартапа</span></figcaption>
+        </figure>
+        <figure class="g-item reveal" data-cat="code">
+          <img src="img/works/game.svg" alt="Браузерная игра" loading="lazy">
+          <figcaption><b>Pixel Runner</b><span>Браузерная игра на Canvas</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta reveal">
+      <h2>Есть идея? <span class="gradient-text">Давайте соберём её вместе.</span></h2>
+      <a href="#contacts" class="btn btn--primary magnetic"><span>Написать мне</span></a>
+    </section>
+
+    <!-- ===== КОНТАКТЫ ===== -->
+    <section class="section" id="contacts">
+      <div class="section__head reveal">
+        <span class="section__num mono">03</span>
+        <h2>Контакты</h2>
+        <p class="section__lead">Отвечаю в течение суток. Можно позвонить, написать на почту или заполнить форму.</p>
+      </div>
+
+      <div class="contacts">
+        <div class="contacts__info reveal">
+          <a class="contact-card" href="tel:+79991234567">
+            <img src="img/icons/phone.svg" alt="" width="32" height="32">
+            <div><span>Телефон</span><b>+7 (999) 123-45-67</b></div>
+          </a>
+          <a class="contact-card" href="mailto:example@mail.ru">
+            <img src="img/icons/mail.svg" alt="" width="32" height="32">
+            <div><span>Email</span><b>example@mail.ru</b></div>
+          </a>
+          <div class="contact-card qr">
+            <img src="img/qr.svg" alt="QR-код сайта" width="96" height="96" id="qrImg">
+            <div><span>QR-код</span><b>Откройте сайт с телефона</b></div>
+          </div>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <input type="text" id="name" name="name" required placeholder=" " minlength="2">
+            <label for="name">Имя</label>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <input type="email" id="email" name="email" required placeholder=" ">
+            <label for="email">Email</label>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <textarea id="message" name="message" rows="5" required placeholder=" " minlength="10"></textarea>
+            <label for="message">Сообщение</label>
+            <small class="error"></small>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full magnetic"><span>Отправить</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ГУАП ===== -->
+  <section class="guap reveal" aria-label="О проекте">
+    <a href="https://guap.ru" target="_blank" rel="noopener" class="guap__logo">
+      <img src="img/guap/guap-desc-line_w.svg" alt="Санкт-Петербургский государственный университет аэрокосмического приборостроения" width="677" height="115">
+    </a>
+    <div class="guap__text">
+      <span class="mono accent">// создано для ГУАП</span>
+      <p>Сайт разработан в рамках лабораторной работы №7 «Создание сайта-визитки / сайта-портфолио»
+      по дисциплине «Информатика. Основы цифровой грамотности» в Санкт-Петербургском государственном
+      университете аэрокосмического приборостроения.</p>
+    </div>
+  </section>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#home" class="logo"><img src="img/logo.svg" alt="" width="30" height="30"><span>KA<span class="accent">.dev</span></span></a>
+        <span class="footer__x">×</span>
+        <a href="https://guap.ru" target="_blank" rel="noopener" class="footer__guap"><img src="img/guap/guap-sign.svg" alt="ГУАП" width="30" height="30"><span>ГУАП</span></a>
+      </div>
+      <div class="socials">
+        <a href="https://t.me/username" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M21.9 4.3l-3.2 15.1c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>
+        </a>
+        <a href="https://vk.com/username" target="_blank" rel="noopener" aria-label="ВКонтакте">
+          <svg viewBox="0 0 24 24"><path d="M12.8 18C6 18 2.1 13.3 2 5.5h3.4c.1 5.7 2.6 8.2 4.6 8.7V5.5h3.2v4.9c2-.2 4-2.4 4.7-4.9h3.2c-.5 3-2.8 5.2-4.4 6.1 1.6.7 4.2 2.7 5.2 6.4h-3.5c-.8-2.4-2.7-4.3-5.2-4.6V18h-.4z"/></svg>
+        </a>
+        <a href="https://github.com/username" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0012 .5z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Кирилл Абакумов · Создано для ГУАП. Все права защищены.</p>
+      <p class="mono">
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a> · <a href="mailto:example@mail.ru">example@mail.ru</a>
+      </p>
+      <p class="mono muted">Сделано вручную: HTML · CSS · JS · SVG · Canvas</p>
+    </div>
+  </footer>
+
+  <!-- Лайтбокс -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lbClose" aria-label="Закрыть">✕</button>
+    <button class="lightbox__nav prev" id="lbPrev" aria-label="Предыдущее">‹</button>
+    <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lightbox__nav next" id="lbNext" aria-label="Следующее">›</button>
+  </div>
+
+  <!-- Уведомление -->
+  <div class="toast" id="toast"></div>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
